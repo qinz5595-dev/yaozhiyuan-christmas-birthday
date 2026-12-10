@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#091820">
+  <meta name="description" content="送给尧致远的一份圣诞生日惊喜。点亮代码圣诞树，摘下一颗平安果，把冬日的温柔带进新的一岁。">
+  <title>尧致远，生日快乐 · 一份冬日惊喜</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">跳到生日祝福</a>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <section class="intro" id="intro" aria-label="冬日惊喜开场" role="dialog" aria-modal="true">
+    <div class="intro-inner">
+      <div class="intro-spark" aria-hidden="true">✦</div>
+      <p class="eyebrow">SOMETHING WARM IS ON ITS WAY</p>
+      <h2>一份写给<span data-name>尧致远</span>的<br>冬日惊喜，正在加载中。</h2>
+      <div class="intro-terminal" aria-hidden="true"><span class="terminal-file">winter.surprise</span><pre id="introCode"></pre><span class="cursor"></span></div>
+      <div class="loading-track" aria-hidden="true"><span id="loadingBar"></span></div>
+      <p class="intro-caption">把平安、快乐，还有一点点魔法，装进这个冬天。</p>
+      <button class="text-button intro-skip" id="skipIntro" type="button">直接拆开惊喜</button>
+    </div>
+  </section>
+
+  <div id="experience" inert>
+    <header class="site-header">
+      <a class="brand" href="#main" aria-label="冬日生日惊喜首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l3.7 11.4L36 15l-9.6 7.5L29.5 35 20 27.6 10.5 35l3.1-12.5L4 15l12.3-.6z"/><path d="M20 12v16M12 20h16"/></svg>
+        <span>A WINTER BIRTHDAY<small>一份冬日特别礼物</small></span>
+      </a>
+      <div class="header-controls" aria-label="氛围设置">
+        <button class="control-button" type="button" id="snowToggle" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.4 7l17.2 10M3.4 17L20.6 7M8.5 4L12 7l3.5-3M8.5 20l3.5-3 3.5 3M3.5 11l4.4-1.6-.6-4.6M20.5 13l-4.4 1.6.6 4.6M3.5 13l4.4 1.6-.6 4.6M20.5 11l-4.4-1.6.6-4.6"/></svg><span id="snowLabel">飘雪</span></button>
+        <button class="control-button" type="button" id="musicToggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg><span id="musicLabel">音乐 · 关</span></button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="birthdayTitle">
+        <div class="hero-copy">
+          <div class="season-label"><span class="tiny-star" aria-hidden="true">✦</span> 冬日限定 · 圣诞生日惊喜</div>
+          <h1 id="birthdayTitle" tabindex="-1"><span><b data-name>尧致远</b>，</span><span>生日快乐<span class="gold-period">。</span></span></h1>
+          <p class="hero-subtitle">愿这个冬天，<br>平安、快乐与惊喜都属于你。</p>
+          <div class="small-divider" aria-hidden="true"><i></i><span>✧</span><i></i></div>
+          <p class="hero-note">有些祝福，藏在树梢。<br>有些美好，正为新一岁的你而来。</p>
+          <button class="primary-button" id="firstWish" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v11H4zM3 6h18v4H3zM12 6v15M12 6C7 7 4 3 7 2c3-1 5 4 5 4zm0 0c5 1 8-3 5-4-3-1-5 4-5 4z"/></svg><span>收下第一份祝福</span></button>
+          <div class="code-note" aria-label="生日祝福代码"><span class="code-comment">// a little wish, just for you</span><code><em>const</em> nextYear = {<br>&nbsp; name: <strong>"<span data-name>尧致远</span>"</strong>,<br>&nbsp; happiness: <strong>Infinity</strong><br>};</code></div>
+        </div>
+
+        <div class="tree-panel">
+          <div class="tree-caption"><span class="line"></span><span>THE TREE OF LITTLE WISHES</span><span class="line"></span></div>
+          <div class="tree-stage" id="treeStage" role="group" aria-label="代码圣诞树，点击平安果阅读祝福">
+            <div class="tree-halo" aria-hidden="true"></div>
+            <svg class="tree-orbit" viewBox="0 0 500 630" aria-hidden="true"><ellipse cx="250" cy="575" rx="205" ry="25"/><ellipse cx="250" cy="575" rx="174" ry="18"/><path d="M250 56L126 274h57L83 407h67L36 552h428L350 407h67L317 274h57z"/></svg>
+            <button class="tree-star" id="starLight" type="button" aria-label="点亮圣诞树" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="star-body" d="M32 3l7.8 19.3L61 24l-16.2 13.6L49.8 59 32 47.3 14.2 59l5-21.4L3 24l21.2-1.7z"/><path class="star-wire" d="M32 12v35M13 26l32 12M19 39l25-14"/></svg></button>
+            <div class="code-tree" id="codeTree" aria-hidden="true"></div>
+            <svg class="garlands" viewBox="0 0 500 630" aria-hidden="true"><path d="M206 184Q251 215 297 190M142 272Q245 315 363 279M125 355Q245 404 386 359M84 437Q250 492 429 445M67 523Q251 565 443 526"/><g class="fairy-lights"><circle cx="230" cy="198" r="3"/><circle cx="275" cy="198" r="3"/><circle cx="178" cy="286" r="3"/><circle cx="272" cy="299" r="3"/><circle cx="341" cy="287" r="3"/><circle cx="151" cy="367" r="3"/><circle cx="225" cy="381" r="3"/><circle cx="321" cy="378" r="3"/><circle cx="121" cy="451" r="3"/><circle cx="206" cy="467" r="3"/><circle cx="296" cy="471" r="3"/><circle cx="397" cy="454" r="3"/><circle cx="111" cy="532" r="3"/><circle cx="208" cy="546" r="3"/><circle cx="313" cy="547" r="3"/><circle cx="409" cy="534" r="3"/></g></svg>
+            <div class="apples" id="apples"></div>
+            <div class="tree-trunk" aria-hidden="true"><span>{ }</span><span>||</span></div>
+            <div class="gift gift-red" aria-hidden="true"><i></i></div><div class="gift gift-green" aria-hidden="true"><i></i></div><div class="gift gift-gold" aria-hidden="true"><i></i></div>
+            <span class="floating-star star-a" aria-hidden="true">✧</span><span class="floating-star star-b" aria-hidden="true">✦</span><span class="floating-star star-c" aria-hidden="true">✧</span>
+          </div>
+          <div class="tree-instruction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 13V4a2 2 0 014 0v6l2-1c3-1 6 2 5 5l-2 7H9l-5-7c-1-2 2-4 3-2l2 2"/></svg><span>点击树上的平安果，拆开一份冬日祝福</span></div>
+          <p class="collection-status" id="collectionStatus" aria-live="polite">已收下 <b id="wishCount">0</b> / <span data-total>16</span> 份祝福</p>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closingTitle">
+        <div class="closing-spark" aria-hidden="true">✦</div>
+        <p class="eyebrow">MAY YOUR NEW CHAPTER BE WARM & BRIGHT</p>
+        <h2 id="closingTitle">愿你在新的一岁里，<br class="mobile-break">平安常在，所遇皆甜。</h2>
+        <p class="closing-note">圣诞的灯会亮，生日的愿望会被认真收藏。<br>愿往后的日子，有热爱，也有小小的惊喜。</p>
+        <div class="closing-actions"><button class="secondary-button" id="lightTree" type="button" aria-pressed="false">点亮圣诞树</button><button class="text-button" id="replayIntro" type="button">重新开启惊喜</button></div>
+        <p class="english-wish" id="englishWish">Merry Christmas & Happy Birthday, Yao Zhiyuan.</p>
+      </section>
+    </main>
+    <footer class="site-footer"><span>愿新岁胜旧岁，愿每一程都有光。</span><span>FOR <span data-name>尧致远</span> · WITH WARM WISHES</span></footer>
+  </div>
+
+  <div class="modal" id="wishModal" hidden>
+    <section class="wish-card" role="dialog" aria-modal="true" aria-labelledby="wishCardTitle" aria-describedby="wishText" tabindex="-1">
+      <button class="modal-close" id="closeWish" type="button" aria-label="关闭祝福"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="card-apple" id="cardApple" aria-hidden="true"></div>
+      <p class="eyebrow">A LITTLE WISH FOR YOU</p>
+      <h2 id="wishCardTitle">送给<span data-name>尧致远</span>的一颗平安果</h2>
+      <div class="card-rule" aria-hidden="true"></div>
+      <p class="wish-text" id="wishText"></p>
+      <p class="card-signoff">把这份小小的祝福，带进新的一岁。</p>
+      <button class="primary-button card-button" id="receiveWish" type="button">好好收下这份祝福</button>
+    </section>
+  </div>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <noscript><div class="no-script">尧致远，生日快乐！愿你平安喜乐，万事胜意。请开启浏览器的 JavaScript，以点亮圣诞树、打开平安果祝福。</div></noscript>
+</body>
+</html>
